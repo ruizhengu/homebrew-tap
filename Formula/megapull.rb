@@ -1,16 +1,16 @@
-class KiwiDl < Formula
+class Megapull < Formula
   include Language::Python::Virtualenv
 
   desc "Download public MEGA links from the terminal, resumable and verified"
-  homepage "https://github.com/ruizhengu/kiwi-dl"
+  homepage "https://github.com/ruizhengu/megapull"
   # The release asset, not a GitHub archive: brew pins these bytes forever, and
   # GitHub has changed archive generation before, changing every hash with it.
-  url "https://github.com/ruizhengu/kiwi-dl/releases/download/v0.2.1/kiwi_dl-0.2.1.tar.gz"
-  sha256 "88e792fe6422b44db543fab63d55e01769d364586a13c19295fbf19dbbcc0d19"
+  url "https://github.com/ruizhengu/megapull/releases/download/v0.3.0/megapull-0.3.0.tar.gz"
+  sha256 "53801ac035cef8940fdd18747131f1ceb8b6b6c29a75610ae6d51011125a5ff1"
   license "MIT"
 
   livecheck do
-    url "https://github.com/ruizhengu/kiwi-dl/releases"
+    url "https://github.com/ruizhengu/megapull/releases"
     strategy :github_latest
   end
 
@@ -73,16 +73,16 @@ class KiwiDl < Formula
 
   resource "urllib3" do
     url "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+    sha256 "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae98a0435506f8687fd5bb9b63"
   end
 
   def install
-    # The venv in libexec is kiwi-dl's alone; brew's python stays pristine.
+    # The venv in libexec is megapull's alone; brew's python stays pristine.
     virtualenv_install_with_resources(using: "python@3.14")
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/kdl --version")
-    system bin/"kiwi-dl", "--help"
+    assert_match version.to_s, shell_output("#{bin}/mpull --version")
+    system bin/"megapull", "--help"
   end
 end

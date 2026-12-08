@@ -3,11 +3,11 @@
 Personal Homebrew formulas. One tap, one install line per tool:
 
 ```bash
-brew install ruizhengu/tap/kiwi-dl
+brew install ruizhengu/tap/megapull
 ```
 
-## [kiwi-dl](https://github.com/ruizhengu/kiwi-dl)
+## [megapull](https://github.com/ruizhengu/megapull)
 
 Download public MEGA links from your terminal: resumable, verified,
-quota-aware. Upgrades and removal go through brew: `brew upgrade kiwi-dl`,
-`brew uninstall kiwi-dl`.
+quota-aware. Upgrades and removal go through brew: `brew upgrade megapull`,
+`brew uninstall megapull`.
